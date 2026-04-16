@@ -5,6 +5,41 @@ class password:
     self.length = len(string)
     self.score = 0
   
+
+  @classmethod
+  def from_string(cls, raw_string):
+    return cls(raw_string)
+  
+  @staticmethod
+  def meets_minimum(raw):
+    score = 0
+    for j in range(len(raw)):
+      if raw[j].isalpha() == False and raw[j].isdigit() == False : 
+        score += 1
+        break  
+    
+    for j in range(len(raw)):
+      if raw[j].isupper() == True:
+         score +=1
+         break  
+    
+    for j in range(len(raw)):
+      if raw[j].isdigit() == True:
+         score += 1
+         break 
+    
+    if len(raw) > 12:
+      score += 2
+    elif len(raw) > 9:
+      score += 1
+    else:
+      score += 0
+    
+    if score >= 4:
+      return True 
+    else: 
+      return False
+
   def get_rating(self):
     self.score = 0
     for j in range(self.length):
@@ -67,14 +102,20 @@ class password:
       print("negative: you must add a number to bolster your password's strength")
     if has_upper == False:
       print("negative: you must add an uppercase letter to bolster your password's strength")
+    
+    print("")
+    
 
 
-pass1 = password("p@ssword123")
+
+
+
+
 pass2 = password("password")
 pass3 = password("password1")
 pass4 = password("p@assword")
 pass5 = password("p@ssword123456")
-
+pass1 = password.from_string("pass")
 passwords = [pass1, pass2, pass3, pass4, pass5]
 
 for i in range (len(passwords)):
@@ -82,6 +123,7 @@ for i in range (len(passwords)):
   print("the rating for the password: ",passwords[i].string,"is",passwords[i].score)
 
 pass5.analyse()
+pass1.analyse()
 
-  
+print(password.meets_minimum("p@sswo"))
     
